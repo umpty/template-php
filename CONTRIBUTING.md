@@ -10,7 +10,7 @@ runs everything CI runs: lint, tests with coverage, dependency audit. `make fmt`
 
 ## Requirements
 
-- PHP with [Composer](https://getcomposer.org); CI runs the version in `.php-version`
+- PHP in the version pinned in `.php-version`, with [Composer](https://getcomposer.org)
 - The [PCOV](https://github.com/krakjoe/pcov) or [Xdebug](https://xdebug.org) extension, for coverage
 - make
 - `make setup` installs the rest
