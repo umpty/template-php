@@ -1,0 +1,47 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: umpty/.github/.github/workflows/php.yml@main
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version-file: .php-version
+          coverage: none
+        env:
+          fail-fast: true
+          update: true
+      - run: test "v$(composer config version)" = "$GITHUB_REF_NAME"
+      - id: package
+        run: |
+          name="${GITHUB_REPOSITORY#*/}-${GITHUB_REF_NAME#v}"
+          git archive --prefix="$name/" HEAD | tar -x -C "$RUNNER_TEMP"
+          composer install --working-dir="$RUNNER_TEMP/$name" --no-dev --classmap-authoritative
+          tar -czf "$name.tar.gz" -C "$RUNNER_TEMP" "$name"
+          echo "archive=$name.tar.gz" >> "$GITHUB_OUTPUT"
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ steps.package.outputs.archive }}
+      - run: gh release create "$GITHUB_REF_NAME" "$ARCHIVE" --repo "$GITHUB_REPOSITORY" --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE: ${{ steps.package.outputs.archive }}

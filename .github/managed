@@ -1,0 +1,10 @@
+.editorconfig
+.github/dependabot.yml
+.github/managed
+.github/workflows/ci.yml
+.github/workflows/release.yml
+.php-cs-fixer.dist.php
+CONTRIBUTING.md
+LICENSE
+Makefile
+tests/coverage.php
