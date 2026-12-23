@@ -21,6 +21,11 @@
     ],
     "config": {
         "allow-plugins": false,
+        "policy": {
+            "cooldown": {
+                "period": "7 days"
+            }
+        },
         "sort-packages": true
     },
     "require-dev": {

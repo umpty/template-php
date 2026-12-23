@@ -14,5 +14,8 @@ indent_size = 4
 [{bin/*,composer.json,composer.lock}]
 indent_size = 4
 
+[{Makefile,*.mk,*.go,go.mod,go.sum}]
+indent_style = tab
+
 [*.md]
 trim_trailing_whitespace = false
