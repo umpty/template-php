@@ -6,16 +6,16 @@ setup:
 	composer install
 
 fmt:
-	vendor/bin/php-cs-fixer fix
+	php vendor/bin/php-cs-fixer fix
 
 lint:
 	composer validate --strict --no-check-version
-	vendor/bin/php-cs-fixer check --diff
-	vendor/bin/phpstan analyse
-	vendor/bin/composer-dependency-analyser
+	php vendor/bin/php-cs-fixer check --diff
+	php vendor/bin/phpstan analyse
+	php vendor/bin/composer-dependency-analyser
 
 test:
-	XDEBUG_MODE=coverage vendor/bin/phpunit
+	php -d xdebug.mode=coverage vendor/bin/phpunit
 	php tests/coverage.php build/coverage.xml 90
 
 audit:
