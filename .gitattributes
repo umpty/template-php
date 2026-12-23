@@ -1,7 +1,8 @@
 * text=auto eol=lf
 /.editorconfig export-ignore
 /.gitattributes export-ignore
-/.github export-ignore
+/.github/** export-ignore
+/.github/logo.svg -export-ignore
 /.gitignore export-ignore
 /.php-cs-fixer.dist.php export-ignore
 /.php-version export-ignore
