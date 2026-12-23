@@ -10,6 +10,7 @@ use SplFileObject;
 
 final class Cli
 {
+    private const string CLOSED_PIPE = PHP_OS_FAMILY === 'Windows' ? 'errno=22 ' : 'errno=32 ';
     private const string USAGE = "usage: template-php [--help] [--version] [name]\n";
 
     /**
@@ -23,7 +24,7 @@ final class Cli
         try {
             return self::greet($arguments, $output, $errors);
         } catch (ErrorException $error) {
-            if (str_contains($error->getMessage(), 'errno=32 ')) {
+            if (str_contains($error->getMessage(), self::CLOSED_PIPE)) {
                 return 0;
             }
             $errors->fwrite("template-php: {$error->getMessage()}\n");
