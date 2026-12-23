@@ -4,10 +4,11 @@
 
 Starting point for umpty PHP projects.
 
-## Install
+## Install and update
 
 ```sh
 composer require umpty/template-php
+composer update umpty/template-php
 ```
 
 ## Usage
