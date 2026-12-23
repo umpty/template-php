@@ -14,7 +14,10 @@ jobs:
     with:
       release: true
   check:
+    needs: repo
     uses: umpty/.github/.github/workflows/php.yml@main
+    with:
+      os: ${{ needs.repo.outputs.os }}
   build:
     needs: [repo, check]
     runs-on: ubuntu-latest
