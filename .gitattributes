@@ -8,7 +8,10 @@
 /CONTRIBUTING.md export-ignore
 /Makefile export-ignore
 /composer-dependency-analyser.php export-ignore
+/docs export-ignore
+/phpstan-paths.php export-ignore
 /phpstan.dist.neon export-ignore
 /phpunit.xml.dist export-ignore
 /project.mk export-ignore
 /tests export-ignore
+/tools export-ignore

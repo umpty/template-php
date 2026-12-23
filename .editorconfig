@@ -8,10 +8,7 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 2
 
-[*.{py,rs,php}]
-indent_size = 4
-
-[{bin/*,composer.json,composer.lock}]
+[*.{py,rs}]
 indent_size = 4
 
 [{Makefile,*.mk,*.go,go.mod,go.sum}]
@@ -19,3 +16,6 @@ indent_style = tab
 
 [*.md]
 trim_trailing_whitespace = false
+
+[{*.php,bin/*,composer.json,composer.lock}]
+indent_size = 4
