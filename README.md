@@ -13,7 +13,7 @@ composer require umpty/template-php
 ## Usage
 
 ```sh
-vendor/bin/template-php
+vendor/bin/template-php world
 ```
 
 ```php

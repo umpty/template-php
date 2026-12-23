@@ -3,8 +3,9 @@
 
 declare(strict_types=1);
 
-use Umpty\TemplatePhp\Greeter;
+use Umpty\TemplatePhp\Cli;
 
 require $_composer_autoload_path ?? __DIR__ . '/../vendor/autoload.php';
 
-echo Greeter::greet('world'), "\n";
+/** @var non-empty-list<string> $argv */
+exit(Cli::run($argv, new SplFileObject('php://stdout', 'w'), new SplFileObject('php://stderr', 'w')));

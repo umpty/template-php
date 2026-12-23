@@ -2,9 +2,20 @@
     "name": "umpty/template-php",
     "description": "Starting point for umpty PHP projects",
     "license": "MIT",
-    "version": "0.1.0",
     "require": {
-        "php": "^8.5"
+        "php": "^8.5",
+        "composer-runtime-api": "^2.2"
+    },
+    "require-dev": {
+        "ext-simplexml": "*",
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.4",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^13.5",
+        "shipmonk/composer-dependency-analyser": "^1.8",
+        "spaze/phpstan-disallowed-calls": "^4.15"
     },
     "autoload": {
         "psr-4": {
@@ -21,21 +32,6 @@
     ],
     "config": {
         "allow-plugins": false,
-        "policy": {
-            "cooldown": {
-                "period": "7 days"
-            }
-        },
         "sort-packages": true
-    },
-    "require-dev": {
-        "ext-simplexml": "*",
-        "friendsofphp/php-cs-fixer": "^3.95",
-        "phpstan/phpstan": "^2.4",
-        "phpstan/phpstan-deprecation-rules": "^2.0",
-        "phpstan/phpstan-phpunit": "^2.1",
-        "phpstan/phpstan-strict-rules": "^2.1",
-        "phpunit/phpunit": "^13.5",
-        "shipmonk/composer-dependency-analyser": "^1.8"
     }
 }
