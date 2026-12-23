@@ -1,5 +1,7 @@
 .editorconfig
+.gitattributes
 .github/dependabot.yml
+.github/licenses.jq
 .github/managed
 .github/workflows/ci.yml
 .github/workflows/release.yml
@@ -7,4 +9,8 @@
 .php-version
 LICENSE
 Makefile
+composer-dependency-analyser.php
+phpstan-paths.php
+phpstan.dist.neon
+phpunit.xml.dist
 tests/coverage.php
