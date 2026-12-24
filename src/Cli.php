@@ -33,7 +33,7 @@ final class Cli
             if (str_contains($error->getMessage(), self::CLOSED_PIPE)) {
                 return 0;
             }
-            $errors->fwrite("template-php: {$error->getMessage()}\n");
+            self::report($errors, "{$error->getMessage()}\n");
 
             return 1;
         } finally {
@@ -46,24 +46,41 @@ final class Cli
      */
     private static function greet(array $arguments, SplFileObject $output, SplFileObject $errors): int
     {
-        $name = $arguments[1] ?? 'world';
-        if ($name === '--help' || $name === '-h') {
+        $given = array_slice($arguments, 1);
+        $end = array_search('--', $given, true);
+        $before = $end === false ? $given : array_slice($given, 0, $end);
+        $option = array_find($before, static fn(string $argument): bool => str_starts_with($argument, '-'));
+        if ($option === '--help' || $option === '-h') {
             $output->fwrite(self::USAGE);
 
             return 0;
         }
-        if ($name === '--version') {
+        if ($option === '--version') {
             $output->fwrite(InstalledVersions::getPrettyVersion('umpty/template-php') . "\n");
 
             return 0;
         }
-        if (count($arguments) > 2 || str_starts_with($name, '-')) {
-            $errors->fwrite(self::USAGE);
+        $names = $end === false ? $given : [...$before, ...array_slice($given, $end + 1)];
+        $wrong = $option ?? $names[1] ?? null;
+        if ($wrong !== null) {
+            self::report($errors, "unexpected argument {$wrong}\n" . self::USAGE);
 
             return 2;
         }
-        $output->fwrite(Greeter::greet($name) . "\n");
+        $output->fwrite(Greeter::greet($names[0] ?? 'world') . "\n");
 
         return 0;
+    }
+
+    /**
+     * When stderr is closed too, the exit code is all that is left to tell.
+     */
+    private static function report(SplFileObject $errors, string $text): void
+    {
+        try {
+            $errors->fwrite("template-php: {$text}");
+        } catch (ErrorException) {
+            return;
+        }
     }
 }

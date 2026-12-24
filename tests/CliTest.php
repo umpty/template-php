@@ -41,9 +41,11 @@ final class CliTest extends TestCase
             'name' => [['umpty'], 0, "hello, umpty\n", ''],
             'help' => [['--help'], 0, "usage: %A\n", ''],
             'short help' => [['-h'], 0, "usage: %A\n", ''],
+            'help whatever follows' => [['umpty', '--help'], 0, "usage: %A\n", ''],
+            'end of the options' => [['--', '-x'], 0, "hello, -x\n", ''],
             'version' => [['--version'], 0, "%s\n", ''],
-            'unknown option' => [['--nope'], 2, '', "usage: %A\n"],
-            'extra argument' => [['one', 'two'], 2, '', "usage: %A\n"],
+            'unknown option' => [['--nope'], 2, '', "template-php: unexpected argument --nope\nusage: %A\n"],
+            'extra argument' => [['one', 'two'], 2, '', "template-php: unexpected argument two\nusage: %A\n"],
         ];
     }
 
@@ -53,6 +55,11 @@ final class CliTest extends TestCase
 
         self::assertSame(1, Cli::run(['template-php'], new SplFileObject(__FILE__), $stderr));
         self::assertStringStartsWith('template-php: ', self::written($stderr));
+    }
+
+    public function testKeepsTheExitCodeWhenErrorsCannotBeWritten(): void
+    {
+        self::assertSame(2, Cli::run(['template-php', '--nope'], new SplTempFileObject(), new SplFileObject(__FILE__)));
     }
 
     private static function written(SplFileObject $file): string

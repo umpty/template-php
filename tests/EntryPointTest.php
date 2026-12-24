@@ -21,7 +21,7 @@ final class EntryPointTest extends TestCase
 
         self::assertSame(2, $code);
         self::assertSame('', $output);
-        self::assertStringStartsWith('usage: ', $errors);
+        self::assertStringStartsWith('template-php: unexpected argument --nope', $errors);
     }
 
     public function testStopsQuietlyWhenOutputIsClosed(): void
