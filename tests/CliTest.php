@@ -39,11 +39,11 @@ final class CliTest extends TestCase
         return [
             'default' => [[], 0, "hello, world\n", ''],
             'name' => [['umpty'], 0, "hello, umpty\n", ''],
-            'help' => [['--help'], 0, "usage: %s\n", ''],
-            'short help' => [['-h'], 0, "usage: %s\n", ''],
+            'help' => [['--help'], 0, "usage: %A\n", ''],
+            'short help' => [['-h'], 0, "usage: %A\n", ''],
             'version' => [['--version'], 0, "%s\n", ''],
-            'unknown option' => [['--nope'], 2, '', "usage: %s\n"],
-            'extra argument' => [['one', 'two'], 2, '', "usage: %s\n"],
+            'unknown option' => [['--nope'], 2, '', "usage: %A\n"],
+            'extra argument' => [['one', 'two'], 2, '', "usage: %A\n"],
         ];
     }
 
