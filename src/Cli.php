@@ -11,7 +11,13 @@ use SplFileObject;
 final class Cli
 {
     private const string CLOSED_PIPE = PHP_OS_FAMILY === 'Windows' ? 'errno=22 ' : 'errno=32 ';
-    private const string USAGE = "usage: template-php [--help] [--version] [name]\n";
+    private const string USAGE = <<<'TEXT'
+        usage: template-php [--help] [--version] [name]
+
+        exit codes: 0 done, 1 failed, 2 wrong usage
+        example: template-php world
+
+        TEXT;
 
     /**
      * @param list<string> $arguments
