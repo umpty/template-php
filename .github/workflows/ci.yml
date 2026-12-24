@@ -16,11 +16,11 @@ concurrency:
 
 jobs:
   repo:
-    uses: umpty/.github/.github/workflows/repo.yml@main
+    uses: umpty/.github/.github/workflows/repo.yml@release-runners
   check:
     if: ${{ !cancelled() }}
     needs: repo
-    uses: umpty/.github/.github/workflows/php.yml@main
+    uses: umpty/.github/.github/workflows/php.yml@release-runners
     with:
       os: ${{ needs.repo.outputs.os }}
       packages: ${{ needs.repo.outputs.packages }}
