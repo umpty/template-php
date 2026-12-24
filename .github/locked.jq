@@ -1,5 +1,5 @@
 def spdx:
-  "(0BSD|ISC|MIT|MIT-0|Zlib|[A-Z][A-Za-z]*(-[A-Za-z]+)*-[0-9][0-9.]*(-[A-Za-z0-9]+)*)" as $id
+  "(Unlicense|WTFPL|proprietary|0BSD|ISC|MIT|MIT-0|Zlib|[A-Z][A-Za-z]*(-[A-Za-z]+)*-[0-9][0-9.]*[+]?(-[A-Za-z0-9]+)*)" as $id
   | test("^[(]*\($id)[)]*( (AND|OR|WITH) [(]*(\($id)|[A-Za-z]+-exception)[)]*)*$");
 {components: [
   .dependencies | to_entries[]

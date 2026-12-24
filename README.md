@@ -4,6 +4,8 @@
 
 Starting point for umpty PHP projects.
 
+The template itself is not published on Packagist.
+
 ## Install and update
 
 ```sh
