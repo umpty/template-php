@@ -1,6 +1,7 @@
 COVERAGE ?= 90
 VERSION ?= dev-main
 SHELL := bash
+recorded = jq --argjson recorded "$$(cat .github/licenses.json 2> /dev/null || echo '{}')" -f .github/recorded.jq
 export COMPOSER_POLICY_COOLDOWN_PERIOD := 7 days
 export VERSION
 
@@ -29,7 +30,7 @@ test:
 audit:
 	composer audit --locked
 	composer audit --locked --working-dir=tools/sbom
-	set -o pipefail; composer licenses --locked --no-dev --format=json | jq '{components: [.dependencies | to_entries[] | {name: .key, version: .value.version, purl: .key, licenses: [.value.license | select(. != []) | {expression: (map(gsub(" (?<word>and|or) "; " \(.word | ascii_upcase) ")) | join(" OR "))}]}]}' | jq -f .github/licenses.jq
+	set -o pipefail; composer licenses --locked --no-dev --format=json | jq -f .github/locked.jq | $(recorded) | jq -f .github/licenses.jq
 
 lock: toolchain
 	composer update --minimal-changes --no-install

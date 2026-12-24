@@ -2,7 +2,9 @@
 .gitattributes
 .github/dependabot.yml
 .github/licenses.jq
+.github/locked.jq
 .github/managed
+.github/recorded.jq
 .github/workflows/ci.yml
 .github/workflows/release.yml
 .github/workflows/tag.yml
