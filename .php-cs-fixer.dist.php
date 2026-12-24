@@ -28,7 +28,6 @@ return new Config()
         'no_useless_else' => true,
         'no_useless_return' => true,
         'ordered_imports' => ['imports_order' => ['class', 'function', 'const'], 'sort_algorithm' => 'alpha'],
-        'php_unit_strict' => true,
         'psr_autoloading' => true,
         'single_quote' => true,
         'strict_comparison' => true,

@@ -18,7 +18,7 @@ lint:
 	composer validate --strict
 	composer validate --strict --no-check-publish tools/sbom/composer.json
 	php vendor/bin/php-cs-fixer check --diff
-	php vendor/bin/phpstan analyse
+	php vendor/bin/phpstan analyse --memory-limit=1G
 	php vendor/bin/composer-dependency-analyser
 
 test:
